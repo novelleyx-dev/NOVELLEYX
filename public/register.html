@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join the Ecosystem | NOVELLEYX</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(rgba(10, 10, 12, 0.9), rgba(10, 10, 12, 0.9)), url('hero-bg.png');
+            background-size: cover;
+            padding: 40px 20px;
+        }
+        .register-box {
+            width: 100%;
+            max-width: 550px;
+            padding: 50px;
+        }
+        .role-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        .role-btn {
+            padding: 10px;
+            border-radius: 12px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-dim);
+            cursor: pointer;
+            font-size: 0.75rem;
+            text-align: center;
+            transition: 0.3s;
+        }
+        .role-btn.active {
+            background: var(--accent-purple);
+            color: white;
+            border-color: var(--accent-purple);
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
+        }
+        .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+        .input-group { margin-bottom: 20px; }
+        .input-group label { display: block; margin-bottom: 8px; color: var(--text-dim); font-size: 0.85rem; }
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 12px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: white;
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+        .dynamic-field { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="register-box glass-card">
+        <div class="logo" style="text-align: center; margin-bottom: 10px;">NOVELLEYX</div>
+        <h2 class="neon-purple" style="text-align: center; margin-bottom: 30px;">Create Your Account</h2>
+
+        <p style="color: var(--text-dim); font-size: 0.8rem; margin-bottom: 10px; text-align: center;">Select your destiny within the ecosystem:</p>
+        <div class="role-grid" id="roleSelector">
+            <div class="role-btn active" data-role="user">Consumer</div>
+            <div class="role-btn" data-role="seller">Seller</div>
+            <div class="role-btn" data-role="employee">Employee</div>
+            <div class="role-btn" data-role="student">Intern</div>
+            <div class="role-btn" data-role="admin">Admin</div>
+        </div>
+
+        <form id="registerForm">
+            <div class="input-group">
+                <label>Full Legal Name</label>
+                <input type="text" id="fullName" placeholder="John Doe" required>
+            </div>
+
+            <div class="input-row">
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" id="email" placeholder="john@example.com" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+            </div>
+
+            <!-- DYNAMIC FIELDS -->
+            <div id="adminFields" class="dynamic-field">
+                <div class="input-group">
+                    <label class="neon-cyan">Admin Master PIN</label>
+                    <input type="password" id="adminPin" placeholder="161706">
+                </div>
+            </div>
+
+            <div id="employeeFields" class="dynamic-field">
+                <div class="input-group">
+                    <label class="neon-blue">Assigned 12-Digit Passkey</label>
+                    <input type="text" id="employeePasskey" placeholder="8291-0239-1822">
+                </div>
+            </div>
+
+            <div id="studentFields" class="dynamic-field">
+                <div class="input-group">
+                    <label class="neon-purple">Hiring Form ID</label>
+                    <input type="text" id="studentHiringId" placeholder="HF-9201-NX">
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px; padding: 15px;">Initialize Account</button>
+        </form>
+
+        <p style="margin-top: 25px; text-align: center; font-size: 0.9rem; color: var(--text-dim);">
+            Already part of the force? <a href="login.html" class="neon-cyan" style="text-decoration: none;">Login Here</a>
+        </p>
+    </div>
+
+    <script>
+        const roleBtns = document.querySelectorAll('.role-btn');
+        const dynamicFields = {
+            admin: document.getElementById('adminFields'),
+            employee: document.getElementById('employeeFields'),
+            student: document.getElementById('studentFields')
+        };
+        let currentRole = 'user';
+
+        roleBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                roleBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentRole = btn.dataset.role;
+
+                // Hide all dynamic fields first
+                Object.values(dynamicFields).forEach(field => field.style.display = 'none');
+
+                // Show relevant field
+                if (dynamicFields[currentRole]) {
+                    dynamicFields[currentRole].style.display = 'block';
+                }
+            });
+        });
+
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = {
+                fullName: document.getElementById('fullName').value,
+                email: document.getElementById('email').value,
+                password: document.getElementById('password').value,
+                role: currentRole,
+                adminPin: document.getElementById('adminPin').value,
+                employeePasskey: document.getElementById('employeePasskey').value,
+                studentHiringId: document.getElementById('studentHiringId').value
+            };
+
+            try {
+                const response = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+                const result = await response.json();
+
+                if (response.ok) {
+                    alert('✅ Account Created! Redirecting to login...');
+                    window.location.href = 'login.html';
+                } else {
+                    alert('❌ Registration Failed: ' + (result.msg || result.error));
+                }
+            } catch (err) {
+                console.error('Registration Error:', err);
+                alert('🚀 Connection Error. Check console.');
+            }
+        });
+    </script>
+</body>
+</html>

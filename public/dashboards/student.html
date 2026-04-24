@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intern Hub | NOVELLEYX</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { display: flex; height: 100vh; background: #0a0a0c; }
+        .sidebar { width: 280px; padding: 30px; border-right: 1px solid var(--glass-border); }
+        .main-content { flex: 1; padding: 40px; overflow-y: auto; }
+        
+        .intern-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 30px; }
+        .module-card { padding: 25px; margin-bottom: 20px; border-left: 4px solid var(--accent-cyan); }
+        .task-chip { 
+            display: inline-block; padding: 5px 12px; border-radius: 15px; 
+            background: var(--glass-bg); font-size: 0.7rem; margin-right: 5px; 
+            border: 1px solid var(--glass-border);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar glass-card">
+        <div class="logo">NOVELLEYX</div>
+        <p style="font-size: 0.7rem; color: var(--accent-cyan); margin-top: 5px;">STUDENT INTERN PORTAL</p>
+        
+        <div style="margin-top: 50px;">
+            <a href="#" class="btn glass-card" style="width: 100%; text-align: left; margin-bottom: 10px;"><i class="fas fa-graduation-cap"></i> My Modules</a>
+            <a href="#" class="btn glass-card" style="width: 100%; text-align: left; margin-bottom: 10px;"><i class="fas fa-briefcase"></i> Mini Tasks</a>
+            <a href="#" class="btn glass-card" style="width: 100%; text-align: left; margin-bottom: 10px;"><i class="fas fa-tools"></i> Portfolio Tools</a>
+            <a href="../index.html" class="btn glass-card" style="width: 100%; text-align: left; margin-top: 100px;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <h2 class="neon-cyan" style="margin-bottom: 30px;">Learning Roadmap</h2>
+        
+        <div class="intern-grid">
+            <!-- Left: Modules -->
+            <div>
+                <div class="module-card glass-card">
+                    <h3 class="neon-purple">Module 1: Advanced Glassmorphism UI</h3>
+                    <p style="color: var(--text-dim); margin: 10px 0;">Master the art of frosted glass and neon glow effects in modern web design.</p>
+                    <div style="margin-top: 15px;">
+                        <span class="task-chip">3 Lessons</span>
+                        <span class="task-chip">1 Project</span>
+                        <a href="#" class="btn btn-primary" style="padding: 5px 15px; font-size: 0.8rem; margin-left: 10px;">Continue</a>
+                    </div>
+                </div>
+
+                <div class="module-card glass-card" style="opacity: 0.6; border-left-color: var(--text-dim);">
+                    <h3>Module 2: Node.js Scalability</h3>
+                    <p style="color: var(--text-dim); margin: 10px 0;">Locked: Complete Module 1 to unlock backend mastery.</p>
+                </div>
+            </div>
+
+            <!-- Right: Mini Tasks -->
+            <div>
+                <div class="glass-card" style="padding: 25px;">
+                    <h3 class="neon-blue">Mini Tasks <i class="info-icon" data-tooltip="Quick paid tasks for interns.">i</i></h3>
+                    <div style="margin-top: 20px;">
+                        <div class="glass-card" style="padding: 15px; margin-bottom: 10px;">
+                            <p style="font-size: 0.8rem;">Fix Navbar on Landing Page</p>
+                            <span style="color: #10b981; font-weight: 800;">₹150</span>
+                        </div>
+                        <div class="glass-card" style="padding: 15px; margin-bottom: 10px;">
+                            <p style="font-size: 0.8rem;">Audit SEO Meta Tags</p>
+                            <span style="color: #10b981; font-weight: 800;">₹100</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 10px;">Browse All Tasks</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

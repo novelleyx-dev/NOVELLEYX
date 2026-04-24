@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | NOVELLEYX Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background: linear-gradient(rgba(10, 10, 12, 0.8), rgba(10, 10, 12, 0.8)), url('hero-bg.png');
+            background-size: cover;
+        }
+        .login-box {
+            width: 100%;
+            max-width: 450px;
+            padding: 50px;
+            text-align: center;
+        }
+        .login-box h2 { margin-bottom: 30px; }
+        .input-group { margin-bottom: 20px; text-align: left; }
+        .input-group label { display: block; margin-bottom: 8px; color: var(--text-dim); }
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: white;
+            border-radius: 10px;
+        }
+        .role-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .role-btn {
+            padding: 8px 15px;
+            border-radius: 20px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-dim);
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: 0.3s;
+        }
+        .role-btn.active {
+            background: var(--accent-purple);
+            color: white;
+            border-color: var(--accent-purple);
+            box-shadow: 0 0 10px var(--accent-purple);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-box glass-card">
+        <div class="logo" style="margin-bottom: 20px;">NOVELLEYX</div>
+        <h2 class="neon-cyan">Portal Access</h2>
+        
+        <div class="role-selector" id="roleSelector">
+            <div class="role-btn active" data-role="user">User</div>
+            <div class="role-btn" data-role="seller">Seller</div>
+            <div class="role-btn" data-role="employee">Employee</div>
+            <div class="role-btn" data-role="student">Student</div>
+            <div class="role-btn" data-role="admin">Admin</div>
+        </div>
+
+        <form id="loginForm">
+            <div class="input-group" id="emailGroup">
+                <label>Email Address</label>
+                <input type="email" id="email" placeholder="name@novelleyx.com">
+            </div>
+            
+            <div class="input-group" id="passGroup">
+                <label id="passLabel">Password</label>
+                <input type="password" id="password" placeholder="••••••••">
+            </div>
+
+            <div class="input-group" id="pinGroup" style="display: none;">
+                <label>Master PIN</label>
+                <input type="password" id="adminPin" placeholder="161706">
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Enter Dashboard</button>
+        </form>
+        
+        <p style="margin-top: 20px; font-size: 0.9rem; color: var(--text-dim);">
+            Don't have an account? <a href="register.html" class="neon-purple" style="text-decoration: none;">Register Now</a>
+        </p>
+    </div>
+
+    <script>
+        const roleBtns = document.querySelectorAll('.role-btn');
+        const emailGroup = document.getElementById('emailGroup');
+        const passGroup = document.getElementById('passGroup');
+        const pinGroup = document.getElementById('pinGroup');
+        const passLabel = document.getElementById('passLabel');
+        const passwordInput = document.getElementById('password');
+        let currentRole = 'user';
+
+        roleBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                roleBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentRole = btn.dataset.role;
+
+                // UI adjustments for different roles
+                if (currentRole === 'admin') {
+                    emailGroup.style.display = 'none';
+                    passGroup.style.display = 'none';
+                    pinGroup.style.display = 'block';
+                } else if (currentRole === 'employee') {
+                    emailGroup.style.display = 'block';
+                    passGroup.style.display = 'block';
+                    pinGroup.style.display = 'none';
+                    passLabel.innerText = '12-Digit Passkey';
+                    passwordInput.placeholder = 'XXXXXXXXXXXX';
+                } else {
+                    emailGroup.style.display = 'block';
+                    passGroup.style.display = 'block';
+                    pinGroup.style.display = 'none';
+                    passLabel.innerText = 'Password';
+                    passwordInput.placeholder = '••••••••';
+                }
+            });
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const adminPin = document.getElementById('adminPin').value;
+
+            let loginCredential = email;
+            let pass = password;
+
+            if (currentRole === 'admin') {
+                loginCredential = 'admin@novelleyx.com'; // Admin uses email or static
+                pass = adminPin;
+            } else if (currentRole === 'employee') {
+                loginCredential = password; // For employees, passkey is often used as both
+                pass = password;
+            }
+            
+            if (window.handleLogin) {
+                await window.handleLogin(loginCredential, pass, currentRole);
+            }
+        });
+    </script>
+</body>
+</html>

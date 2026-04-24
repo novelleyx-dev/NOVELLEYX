@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Workspace | NOVELLEYX</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { display: flex; height: 100vh; background: #0a0a0c; color: white; }
+        .sidebar { width: 280px; padding: 30px; border-right: 1px solid var(--glass-border); }
+        .main-content { flex: 1; padding: 40px; overflow-y: auto; }
+        
+        .dash-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 30px; }
+        
+        .task-list { margin-top: 20px; }
+        .task-item { 
+            padding: 20px; 
+            margin-bottom: 15px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+        }
+        
+        .attendance-box { text-align: center; padding: 30px; }
+        .punch-btn { 
+            width: 150px; height: 150px; border-radius: 50%; 
+            border: 5px solid var(--accent-cyan); 
+            background: none; color: white; cursor: pointer; 
+            font-size: 1.2rem; font-weight: 800; 
+            transition: 0.3s;
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.2);
+        }
+        .punch-btn:hover { background: var(--accent-cyan); box-shadow: 0 0 40px var(--accent-cyan); }
+        .punch-btn.punched { border-color: var(--accent-purple); color: var(--accent-purple); }
+        
+        .chat-window { height: 400px; display: flex; flex-direction: column; }
+        .chat-messages { flex: 1; overflow-y: auto; padding: 15px; }
+        .chat-input { display: flex; gap: 10px; padding: 15px; border-top: 1px solid var(--glass-border); }
+        .chat-input input { flex: 1; padding: 10px; background: var(--glass-bg); border: 1px solid var(--glass-border); color: white; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar glass-card">
+        <div class="logo">NOVELLEYX</div>
+        <div style="margin-top: 40px;">
+            <div class="glass-card" style="padding: 15px; margin-bottom: 30px;">
+                <p style="font-size: 0.8rem; color: var(--text-dim);">Logged in as:</p>
+                <p style="font-weight: 800;">Lakshman R.</p>
+                <p style="font-size: 0.7rem; color: var(--accent-cyan);">Senior Developer</p>
+            </div>
+            <a href="#" class="btn glass-card" style="width: 100%; text-align: left; margin-bottom: 10px;"><i class="fas fa-tasks"></i> Tasks</a>
+            <a href="#" class="btn glass-card" style="width: 100%; text-align: left; margin-bottom: 10px;"><i class="fas fa-calendar-alt"></i> Meetings</a>
+            <a href="#" class="btn glass-card" style="width: 100%; text-align: left; margin-bottom: 10px;"><i class="fas fa-certificate"></i> Certifications</a>
+            <a href="../index.html" class="btn glass-card" style="width: 100%; text-align: left; margin-top: 100px;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="dash-grid">
+            <!-- Left Side: Tasks & Chat -->
+            <div>
+                <h2 class="neon-purple" style="margin-bottom: 30px;">Workspace Tasks</h2>
+                <div class="glass-card task-list">
+                    <div class="task-item glass-card">
+                        <div>
+                            <h4>Implement Razorpay Hook</h4>
+                            <p style="font-size: 0.8rem; color: var(--text-dim);">Due: Tomorrow</p>
+                        </div>
+                        <span class="badge" style="background: rgba(139, 92, 246, 0.2); color: var(--accent-purple);">IN PROGRESS</span>
+                    </div>
+                    <div class="task-item glass-card">
+                        <div>
+                            <h4>Update Homepage Badges</h4>
+                            <p style="font-size: 0.8rem; color: var(--text-dim);">Due: Today</p>
+                        </div>
+                        <span class="badge" style="background: rgba(6, 182, 212, 0.2); color: var(--accent-cyan);">COMPLETED</span>
+                    </div>
+                </div>
+
+                <h3 class="neon-cyan" style="margin-top: 40px; margin-bottom: 20px;">Team Internal Chat</h3>
+                <div class="glass-card chat-window">
+                    <div class="chat-messages">
+                        <p style="margin-bottom: 10px;"><b style="color: var(--accent-purple);">Admin:</b> Welcome to the new theme deployment!</p>
+                        <p style="margin-bottom: 10px;"><b style="color: var(--accent-cyan);">Aditi:</b> Looks great, checking the responsiveness now.</p>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" placeholder="Type a message...">
+                        <button class="btn btn-primary">Send</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Attendance & Performance -->
+            <div>
+                <h2 class="neon-blue" style="margin-bottom: 30px;">Shift Control</h2>
+                <div class="glass-card attendance-box">
+                    <button class="punch-btn" id="punchBtn">PUNCH IN</button>
+                    <p id="punchStatus" style="margin-top: 20px; color: var(--text-dim);">Not started yet</p>
+                </div>
+
+                <div class="glass-card" style="margin-top: 30px; padding: 25px;">
+                    <h3>Performance</h3>
+                    <div style="margin-top: 20px;">
+                        <p>Task Completion: 85%</p>
+                        <div style="width: 100%; height: 8px; background: var(--glass-bg); border-radius: 4px; margin: 10px 0;">
+                            <div style="width: 85%; height: 100%; background: var(--accent-purple); border-radius: 4px;"></div>
+                        </div>
+                        <p style="margin-top: 15px;">Rating: 4.8/5.0</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check Authorization
+        const user = JSON.parse(localStorage.getItem('novelleyx_user'));
+        const token = localStorage.getItem('novelleyx_token');
+        if (!token || (user.role !== 'employee' && user.role !== 'student')) {
+            window.location.href = '../login.html';
+        }
+
+        // Initialize User Info
+        document.querySelector('.sidebar b').parentElement.querySelector('p:nth-child(2)').innerText = user.fullName;
+        document.querySelector('.sidebar b').parentElement.querySelector('p:nth-child(3)').innerText = user.role.toUpperCase();
+
+        const punchBtn = document.getElementById('punchBtn');
+        const punchStatus = document.getElementById('punchStatus');
+        let isPunchedIn = false;
+
+        // Fetch Dashboard Data
+        async function fetchDashboard() {
+            try {
+                const response = await fetch('/api/employee/dashboard', {
+                    headers: { 'x-auth-token': token }
+                });
+                const data = await response.json();
+                
+                if (response.ok) {
+                    // Update Tasks
+                    const taskList = document.querySelector('.task-list');
+                    if (data.tasks.length > 0) {
+                        taskList.innerHTML = data.tasks.map(t => `
+                            <div class="task-item glass-card">
+                                <div>
+                                    <h4>${t.title}</h4>
+                                    <p style="font-size: 0.8rem; color: var(--text-dim);">Due: ${new Date(t.deadline).toLocaleDateString()}</p>
+                                </div>
+                                <span class="badge" style="background: rgba(139, 92, 246, 0.2); color: var(--accent-purple);">${t.status}</span>
+                            </div>
+                        `).join('');
+                    }
+
+                    // Update Chat
+                    const chatBox = document.querySelector('.chat-messages');
+                    chatBox.innerHTML = data.messages.map(m => `
+                        <p style="margin-bottom: 10px;"><b style="color: var(--accent-purple);">User ${m.senderId.substr(-4)}:</b> ${m.content}</p>
+                    `).join('');
+                }
+            } catch (err) {
+                console.error('Dashboard Fetch Error:', err);
+            }
+        }
+        fetchDashboard();
+
+        // Punch Logic
+        punchBtn.addEventListener('click', async () => {
+            const type = isPunchedIn ? 'out' : 'in';
+            try {
+                const response = await fetch('/api/employee/punch', {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'x-auth-token': token 
+                    },
+                    body: JSON.stringify({ type })
+                });
+                const result = await response.json();
+
+                if (response.ok) {
+                    isPunchedIn = !isPunchedIn;
+                    punchBtn.innerText = isPunchedIn ? 'PUNCH OUT' : 'PUNCH IN';
+                    punchBtn.classList.toggle('punched');
+                    punchStatus.innerText = isPunchedIn ? `Shift Active: Started at ${result.currentTime}` : 'Shift Ended. Great work!';
+                    punchStatus.style.color = isPunchedIn ? '#10b981' : 'var(--text-dim)';
+                } else {
+                    alert(result.msg);
+                }
+            } catch (err) {
+                console.error('Punch Error:', err);
+            }
+        });
+    </script>
+</body>
+</html>

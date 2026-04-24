@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Management | NOVELLEYX</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { background: #050505; color: white; padding: 50px; }
+        .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 30px; margin-top: 40px; }
+        .media-item { position: relative; overflow: hidden; border-radius: 15px; }
+        .media-item img, .media-item iframe { width: 100%; display: block; border-radius: 15px; }
+        .delete-btn { 
+            position: absolute; top: 10px; right: 10px; background: rgba(239, 68, 68, 0.8); 
+            border: none; color: white; padding: 5px 10px; border-radius: 5px; cursor: pointer; 
+        }
+        .upload-area { 
+            border: 2px dashed var(--glass-border); padding: 50px; text-align: center; 
+            border-radius: 20px; transition: 0.3s; cursor: pointer; 
+        }
+        .upload-area:hover { border-color: var(--accent-cyan); background: var(--glass-bg); }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="admin.html" class="btn glass-card" style="margin-bottom: 30px;"><i class="fas fa-arrow-left"></i> Back to Core</a>
+        <h2 class="neon-purple">Media & Ad Content Management</h2>
+        <p style="color: var(--text-dim);">Upload images, manage display ads, and embed YouTube content without touching the code.</p>
+
+        <div class="grid" style="margin-top: 40px; gap: 30px;">
+            <div class="upload-area glass-card">
+                <i class="fas fa-cloud-upload-alt" style="font-size: 3rem; color: var(--accent-cyan); margin-bottom: 20px;"></i>
+                <h3>Upload New Media</h3>
+                <p style="color: var(--text-dim); margin-top: 10px;">Drag & drop images or click to browse</p>
+            </div>
+
+            <div class="glass-card" style="padding: 30px;">
+                <h3>Embed YouTube Content</h3>
+                <form id="ytForm" style="margin-top: 20px;">
+                    <input type="text" id="ytUrl" placeholder="https://youtube.com/watch?v=..." style="width: 100%; padding: 12px; background: var(--glass-bg); border: 1px solid var(--glass-border); color: white; border-radius: 10px; margin-bottom: 15px;">
+                    <button class="btn btn-primary" style="width: 100%;">Add to Media Page</button>
+                </form>
+            </div>
+        </div>
+
+        <h3 class="neon-cyan" style="margin-top: 60px;">Active Gallery</h3>
+        <div class="media-grid">
+            <div class="media-item glass-card">
+                <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=400&q=80" alt="Tech Ad">
+                <button class="delete-btn"><i class="fas fa-trash"></i></button>
+            </div>
+            <div class="media-item glass-card">
+                <!-- Mock YouTube Embed -->
+                <div style="aspect-ratio: 16/9; background: #000; display: flex; align-items: center; justify-content: center;">
+                    <i class="fab fa-youtube" style="font-size: 3rem; color: #f00;"></i>
+                </div>
+                <button class="delete-btn"><i class="fas fa-trash"></i></button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
